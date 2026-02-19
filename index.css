@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================
+   UNIFIED CYBER FRAUD ML PORTAL — DESIGN SYSTEM
+   All colors must be HSL. All tokens defined here.
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 220 35% 6%;
+    --foreground: 210 30% 95%;
+
+    --card: 220 30% 9%;
+    --card-foreground: 210 25% 92%;
+
+    --popover: 220 30% 9%;
+    --popover-foreground: 210 25% 92%;
+
+    /* Brand — Electric Blue */
+    --primary: 217 100% 58%;
+    --primary-foreground: 220 35% 6%;
+    --primary-glow: 217 100% 70%;
+
+    /* Secondary — Subtle navy */
+    --secondary: 220 25% 14%;
+    --secondary-foreground: 210 25% 85%;
+
+    /* Muted */
+    --muted: 220 25% 12%;
+    --muted-foreground: 210 15% 55%;
+
+    /* Accent — Cyan */
+    --accent: 191 95% 50%;
+    --accent-foreground: 220 35% 6%;
+
+    /* Status Colors */
+    --danger: 0 85% 60%;
+    --danger-foreground: 0 0% 100%;
+    --warning: 35 95% 55%;
+    --warning-foreground: 30 50% 10%;
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    --info: 217 100% 58%;
+
+    /* Semantic alerts */
+    --alert-critical: 0 85% 60%;
+    --alert-high: 35 95% 55%;
+    --alert-medium: 50 95% 55%;
+    --alert-low: 142 70% 45%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 18%;
+    --input: 220 25% 12%;
+    --ring: 217 100% 58%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 35% 6%) 0%, hsl(220 40% 10%) 50%, hsl(217 60% 12%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(217 100% 50%), hsl(191 95% 50%));
+    --gradient-danger: linear-gradient(135deg, hsl(0 85% 55%), hsl(20 90% 55%));
+    --gradient-card: linear-gradient(145deg, hsl(220 30% 10%), hsl(220 25% 8%));
+    --gradient-police: linear-gradient(135deg, hsl(217 100% 58%), hsl(240 80% 60%));
+    --gradient-bank: linear-gradient(135deg, hsl(142 70% 40%), hsl(160 70% 40%));
+    --gradient-support: linear-gradient(135deg, hsl(35 95% 55%), hsl(50 95% 55%));
+    --gradient-citizen: linear-gradient(135deg, hsl(191 95% 45%), hsl(217 100% 58%));
+
+    /* Shadows */
+    --shadow-primary: 0 0 30px hsl(217 100% 58% / 0.25);
+    --shadow-card: 0 4px 24px hsl(220 35% 3% / 0.6);
+    --shadow-glow-blue: 0 0 20px hsl(217 100% 58% / 0.3);
+    --shadow-glow-cyan: 0 0 20px hsl(191 95% 50% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 220 30% 8%;
+    --sidebar-foreground: 210 25% 85%;
+    --sidebar-primary: 217 100% 58%;
+    --sidebar-primary-foreground: 220 35% 6%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-accent-foreground: 210 25% 92%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 217 100% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  code, kbd, samp, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ============================================================
+   CUSTOM COMPONENT CLASSES
+   ============================================================ */
+@layer components {
+
+  /* Portal role cards */
+  .role-card {
+    @apply relative overflow-hidden rounded-2xl border border-border/50 p-6 cursor-pointer transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+  .role-card:hover {
+    @apply border-primary/50 -translate-y-1;
+    box-shadow: var(--shadow-glow-blue);
+  }
+
+  /* Stat cards in dashboards */
+  .stat-card {
+    @apply rounded-xl border border-border/50 p-5;
+    background: var(--gradient-card);
+  }
+
+  /* Glowing badge */
+  .badge-critical {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: hsl(var(--alert-critical) / 0.15);
+    color: hsl(var(--alert-critical));
+    border: 1px solid hsl(var(--alert-critical) / 0.3);
+  }
+  .badge-high {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: hsl(var(--alert-high) / 0.15);
+    color: hsl(var(--alert-high));
+    border: 1px solid hsl(var(--alert-high) / 0.3);
+  }
+  .badge-medium {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: hsl(var(--alert-medium) / 0.15);
+    color: hsl(var(--alert-medium));
+    border: 1px solid hsl(var(--alert-medium) / 0.3);
+  }
+  .badge-low {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+    background: hsl(var(--success) / 0.15);
+    color: hsl(var(--success));
+    border: 1px solid hsl(var(--success) / 0.3);
+  }
+
+  /* Cyber grid bg */
+  .cyber-grid {
+    background-image:
+      linear-gradient(hsl(217 100% 58% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(217 100% 58% / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Pulse dot */
+  .pulse-dot {
+    @apply relative inline-flex h-2.5 w-2.5 rounded-full;
+  }
+  .pulse-dot::before {
+    content: '';
+    @apply absolute inline-flex h-full w-full rounded-full animate-ping opacity-75;
+  }
+
+  /* Nav */
+  .portal-nav {
+    @apply sticky top-0 z-50 border-b border-border/50 backdrop-blur-xl;
+    background: hsl(220 35% 6% / 0.85);
+  }
+
+  /* Login card */
+  .login-card {
+    @apply rounded-2xl border border-border/50 p-8 w-full max-w-md mx-auto;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Section header */
+  .section-title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  /* Table row hover */
+  .data-row {
+    @apply border-b border-border/30 hover:bg-muted/30 transition-colors cursor-pointer;
+  }
+
+  /* Wizard step */
+  .wizard-step {
+    @apply flex items-center gap-2 text-sm font-medium;
+  }
+  .wizard-step.active {
+    color: hsl(var(--primary));
+  }
+  .wizard-step.done {
+    color: hsl(var(--success));
+  }
+  .wizard-step.pending {
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px hsl(217 100% 58% / 0.2); }
+  50%       { box-shadow: 0 0 30px hsl(217 100% 58% / 0.5); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scanLine {
+  0%   { top: -4px; }
+  100% { top: 100%; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease both;
+}
+.animate-glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+.animate-slide-in-left {
+  animation: slideInLeft 0.4s ease both;
+}
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+
+/* Leaflet override */
+.leaflet-container {
+  border-radius: 0.75rem;
+  background: hsl(220 30% 9%) !important;
+}
+.leaflet-tile-pane {
+  filter: brightness(0.5) saturate(0.5) hue-rotate(200deg);
+}
